@@ -1,0 +1,17 @@
+import pandas as pd
+students = pd.read_csv("cleaned_/student.csv")
+drives = pd.read_csv("cleaned_/drive.csv")
+offers = pd.read_csv("cleaned_/Offer.csv")
+apps = pd.read_csv("cleaned_/Application.csv")
+result = apps.merge(offers,on="application_id",how="left")
+placed = result[result["offer_id"].notna()]["student_id"].nunique()
+joined = result[result["joined_on"].notna()]["student_id"].nunique()
+percentage = (placed / len(students)) * 100
+print("Total students:", len(students))
+print("Students with offers:", placed)
+print("Students who joined:", joined)
+print("Placement percentage:", percentage)
+print("Total drives:", len(drives))
+print("Total offers:", len(offers))
+print("Total applications:", len(apps))
+print("Total students with offers:", result[result["offer_id"].notna()]["student_id"].nunique())
